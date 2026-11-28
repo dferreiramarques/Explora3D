@@ -115,6 +115,12 @@
     await adapter.restore(data); name.value = 'O meu projeto';
   });
   button('open').onclick = () => file.click();
+  if (app === 'voxel') {
+    const stl = document.createElement('button'); stl.type = 'button'; stl.dataset.action = 'stl'; stl.textContent = 'STL';
+    stl.title = 'Descarregar para impressão 3D: os cubos adjacentes ficam colados num só volume';
+    stl.onclick = () => { try { exportarSTL(); } catch (error) { setStatus('Não foi possível descarregar o STL: ' + error.message); } };
+    button('save').after(stl);
+  }
   button('save').onclick = () => {
     try { checkpoint(); const data = adapter.capture(); data[app === 'revolve' || app === 'voxel' ? 'nome' : 'name'] = name.value; download(data); setStatus('Ficheiro descarregado · podes voltar a abri-lo em Abrir', 6000); }
     catch (error) { setStatus(error.message); }
